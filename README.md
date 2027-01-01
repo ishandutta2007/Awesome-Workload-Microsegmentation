@@ -1,12 +1,20 @@
-# Awesome-Workload-Microsegmentation
+![Awesome Workload Microsegmentation Banner](assets/banner.svg)
 
-## Top Workload Microsegmentation Ecosystem
+<p align="left">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow" /></a>
+</p>
 
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-*Focused on East-West Policy Enforcement, Identity-Based Segmentation & Self-Hosted Workload Security*  
+# 🛡️ Awesome Workload Microsegmentation
+
+## Top Workload Microsegmentation & Zero Trust Segmentation Ecosystem
+
+**Curated List of Enterprise SaaS Platforms & Open-Source GitHub Projects**  
+*Focused on East-West Traffic Security, Identity-Based Microsegmentation, Kubernetes Network Policy & Lateral Movement Prevention*  
 **Last updated: March 2026**
 
-This repository tracks notable **SaaS platforms** and **open-source projects** for **Workload Microsegmentation**. These tools enforce least-privilege communication between workloads—containers, VMs, and bare-metal hosts—by allowing only explicitly required traffic and blocking everything else, preventing lateral movement and ransomware spread inside the data center and cloud.
+This repository tracks the leading **SaaS platforms** and **open-source projects** for **Workload Microsegmentation** and **Zero Trust segmentation**. These tools enforce least-privilege east-west communication between workloads—containers, VMs, cloud instances, and bare-metal hosts—by allowing only explicitly authorized traffic and blocking everything else, preventing lateral movement and ransomware spread inside data centers, hybrid clouds, and Kubernetes clusters.
 
 **Examples** include Illumio, Akamai Guardicore, Zero Networks, ColorTokens, Zscaler Workload Communications, Tigera Calico, Isovalent Cilium, Palo Alto Prisma Cloud, VMware NSX, and their open-source equivalents (the category leaders and notable projects).
 
@@ -14,54 +22,54 @@ This repository tracks notable **SaaS platforms** and **open-source projects** f
 
 Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
 
-## Table of Contents
+## 📋 Table of Contents
 - [SaaS/Hosted Platforms](#saas-hosted-platforms)
 - [Open-Source GitHub Projects](#open-source-github-projects)
 - [How to Contribute](#how-to-contribute)
 - [Disclaimer](#disclaimer)
 
-## SaaS/Hosted Platforms
+## 📊 Sector Overview & Market Dynamics
 
-- **[Illumio](https://www.illumio.com/)**  
-  **Host-based microsegmentation with allowlist model**—all traffic blocked by default; only explicitly allowed traffic permitted [citation:5]. **Architecture**: **Policy Compute Engine (PCE)** as central brain and **Virtual Enforcement Node (VEN)** agent on workloads; VEN programs the native OS firewall rather than sitting inline with traffic—if the VEN goes offline, last known policies stay enforced [citation:15]. **VEN modes**: Idle (netstat snapshot every 10 min), Illuminated (build/test mode, allows all traffic), Enforced (only Illumio rules enforced, all other traffic dropped) [citation:5]. **Coverage**: Windows, Linux, AIX, Solaris, Kubernetes, OpenShift, VMware, AWS, Azure, IBM, Oracle [citation:15]. **Unmanaged workloads**: can be modeled in PCE for systems where agents cannot be installed [citation:5]. **Best for**: large heterogeneous environments focused on cyber resilience—accepting that agent-based enforcement does not cover IoT/OT/legacy OS devices .
+The global workload microsegmentation market is estimated at **$3.5B–$4.2B in 2026**, growing at ~20% CAGR as enterprises adopt Zero Trust to contain lateral movement and ransomware. The market is **moderately fragmented**: large cybersecurity and infrastructure incumbents (Broadcom/VMware, Palo Alto Networks, Akamai, Zscaler) compete alongside specialized pure-play leaders (Illumio, Zero Networks, ColorTokens) and widely adopted open-source Kubernetes eBPF/CNI projects (Calico, Cilium).
 
-- **[Akamai Guardicore Segmentation](https://www.akamai.com/)**  
-  **AI-powered microsegmentation with exposure analysis**—translates network- and process-level insights into immediate policy, limiting lateral movement risk at machine speed [citation:6]. **Discovery**: AI maps application dependencies and auto-labels unknown assets for real-time visibility across IT, cloud, OT, and AI workloads [citation:6]. **Intelligence**: AI analyzes traffic patterns and evaluates exposure to generate policy recommendations with confidence scoring, evidence, and phased workflow [citation:6]. **Action**: granular policy enforcement stops unauthorized communications in real time [citation:6]. **Assurance**: continuously validates user, device, and application access [citation:6]. **Key features**: osquery-powered insights, semantic AI labeling, process-to-packet correlation, contextual risk scoring, cross-domain telemetry correlation [citation:6]. **Best for**: organizations needing AI-driven policy generation with hybrid cloud coverage—accepting that full value requires the Guardicore platform .
+## ☁️ SaaS/Hosted Platforms
 
-- **[Zero Networks](https://www.zeronetworks.com/)**  
-  **Agentless microsegmentation with network-layer MFA**—**one virtual stateless appliance**, no software on protected assets, **deploys in 1 hour** [citation:7]. **Automated policy creation**: builds rules from **learned network behavior**, with **simulation mode** to validate before enforcement—**90%+ of the network segmented within 90 days** [citation:7]. **Legacy and unmanaged device support**: full protection without agents—covers systems that cannot be patched, updated, or modified [citation:7]. **Network-layer MFA**: enforced at every privileged port (RDP, RPC, SSH, WMI, SMB)—admin ports stay closed and open only temporarily after MFA verification [citation:7]. **No network redesign**: works over existing infrastructure using native OS components (IPTables, WFP, ACLs, NFTables) [citation:7]. **Ongoing maintenance**: stateless server—nothing to update; automatically detects new devices and enforces least privilege as environments change [citation:7]. **Best for**: organizations wanting agentless segmentation of legacy, OT, and hybrid environments—accepting that it is agentless-first, not Kubernetes-native .
+| Product | Description | Pricing | Free Tier Limit | Company Size (Revenue / Valuation) |
+| :--- | :--- | :--- | :--- | :--- |
+| **[VMware NSX](https://www.vmware.com/)** | Hypervisor-embedded distributed firewall (DFW) microsegmentation using VM tags, Context Profiles, and App ID/FQDN rules. | ~$150+/core/yr (VCF bundle, min 16 cores/CPU) | Guided PoC / demo only (no self-serve trial) | $31.63B Infrastructure Software rev (Broadcom) |
+| **[Palo Alto Prisma Cloud](https://www.paloaltonetworks.com/prisma/cloud)** | Identity-based microsegmentation at container and host levels with L4/L7 distributed firewalls, anomaly detection, and CNAPP integration. | ~$900+/yr (100+ Prisma Cloud Credits) | 30-day free trial (15-day via AWS Marketplace) | $11.48B FY26 rev (Palo Alto Networks) |
+| **[Akamai Guardicore Segmentation](https://www.akamai.com/)** | AI-powered microsegmentation with exposure analysis, osquery-powered insights, semantic AI labeling, and process-to-packet correlation. | ~$15,000+/yr (per-workload enterprise tier) | Guided PoC / demo only (no self-serve trial) | $4.21B FY25 rev (Akamai) |
+| **[Zscaler Workload Communications](https://www.zscaler.com/)** | Workload-to-workload and workload-to-internet security combining ZPA, Zero Trust Microsegmentation, and ZIA across VPCs/VNETs. | ~$30,000+/yr (metered by GB traffic / instances) | Guided PoC / AWS Marketplace PoC only | $3.35B FY26 rev (Zscaler) |
+| **[Illumio](https://www.illumio.com/)** | Host-based microsegmentation with allowlist model; PCE central brain + VEN agent programming native OS firewalls across Windows, Linux, K8s, and cloud. | ~$5,000+/yr (per-workload subscription) | Guided PoC / cloud marketplace evaluation | $2.75B valuation ($100M–$500M est. ARR) |
+| **[Zero Networks](https://www.zeronetworks.com/)** | Agentless microsegmentation with network-layer MFA; single stateless appliance deploying in 1 hour with automated policy creation. | ~$10,000+/yr (per-device/workload subscription) | Guided PoC (1-hr agentless deployment) | $250M–$500M est. valuation ($18M+ est. ARR) |
+| **[ColorTokens Xshield](https://www.colortokens.com/)** | Microsegmentation with Xshield AI Agent across IT, OT, IoT, containers, and hybrid cloud using agent-based, agentless, and native enforcement. | ~$15,000+/yr (per-workload/endpoint subscription) | Guided PoC / demo only | $31M–$63M est. ARR |
 
-- **[ColorTokens Xshield](https://www.colortokens.com/)**  
-  **Microsegmentation with Xshield AI Agent**—AI-driven policy automation engine accelerates policy design and rollout from days to minutes [citation:10]. **Customer results**: up to **90% reduction in blast radius and attack surface within 90 days** [citation:10]. **Capabilities**: continuous visibility and microsegmentation across IT, OT, IoT, container, and hybrid cloud environments with flexible agent-based, agentless, and native enforcement [citation:10]. **AI Agent benefits**: daily updated MITRE Lateral Movement Attack TTPs, CISA Threat Advisories, automated policy generation, faster breach response [citation:10]. **Recognition**: Leader in The Forrester Wave™: Microsegmentation Solutions, Q3 2026 and 2026 GigaOm Radar for Microsegmentation [citation:10]. **Best for**: organizations wanting AI-assisted policy generation with flexible enforcement modes—accepting that Xshield AI Agent is a newer capability .
+## 🔓 Open-Source GitHub Projects
 
-- **[Zscaler Workload Communications](https://www.zscaler.com/)**  
-  **Workload-to-workload and workload-to-internet security**—combines **Zscaler Private Access (ZPA)** for workload-to-workload communication with **Zero Trust Microsegmentation** for entity-level segmentation, and **Zscaler Internet Access (ZIA)** for workload-to-internet [citation:4]. **Key capabilities**: AI-powered real-time resource detection, host-based and non-host-based segmentation, workload segmentation within and between VPCs/VNETs [citation:4]. **Approach**: granular microsegmentation prevents lateral threat movement by dividing application groups or workloads into small segments based on individual application communication requirements—workloads communicate only within their own segment [citation:4]. **Best for**: Zscaler customers wanting workload segmentation integrated with their Zero Trust Exchange—accepting that it is a network security layer, not a Kubernetes CNI .
+- **[Tailscale](https://github.com/tailscale/tailscale)** [![GitHub stars](https://img.shields.io/github/stars/tailscale/tailscale?style=social&color=white)](https://github.com/tailscale/tailscale/stargazers)  
+  **WireGuard-based mesh networking with identity-provider authentication**—demonstrated in research alongside OPA and Azure NSGs for Zero Trust microsegmentation in cloud environments. **Best for**: teams wanting encrypted peer-to-peer communication with identity-aware ACLs.
 
-- **[Palo Alto Prisma Cloud](https://www.paloaltonetworks.com/prisma/cloud)**  
-  **Identity-based microsegmentation at container and host levels**—**Layer 4 and Layer 7 distributed firewalls**; segments cloud networks using **workload and application identities instead of dynamic IP addresses** . **Network visibility and anomaly detection**: ingests traffic flow logs from multiple sources . **Cloud-native firewalling**: automatically models traffic flows between microservices and dynamically creates filters—allows valid connections, drops suspicious ones; **DNS security and URL filtering** . **Best for**: organizations wanting microsegmentation integrated with CNAPP/CSPM—accepting that it is cloud-native focused, not legacy/OT .
+- **[Istio](https://github.com/istio/istio)** [![GitHub stars](https://img.shields.io/github/stars/istio/istio?style=social&color=white)](https://github.com/istio/istio/stargazers)  
+  **Service mesh with L7 authorization policies and mTLS**—used alongside CNI plugins like Calico for east-west traffic governance in hybrid cloud and Kubernetes architectures. **Best for**: teams wanting application-layer microsegmentation via sidecar or ambient mesh.
 
-- **[VMware NSX](https://www.vmware.com/)**  
-  **Hypervisor-embedded distributed firewall (DFW) microsegmentation**—DFW rules depend on tags assigned to VMs; groups created using VM names, tags, or other membership criteria [citation:9]. **East-West distributed firewall policy**: applied to groups; Context Profiles create rules specific to App IDs and FQDN/URLs [citation:9]. **Critical caveat**: tags can be modified by anyone with appropriate public cloud permissions—NSX assumes such users are trustworthy, and responsibility for ensuring VMs are correctly tagged lies with the public cloud network administrator [citation:9]. **Best for**: VMware-centric organizations wanting microsegmentation at the hypervisor layer—accepting that it protects VM workloads, not containers or IoT .
+- **[Isovalent Cilium](https://github.com/cilium/cilium)** [![GitHub stars](https://img.shields.io/github/stars/cilium/cilium?style=social&color=white)](https://github.com/cilium/cilium/stargazers)  
+  **eBPF-based Kubernetes network security and observability**—identity-based policy enforcement through Cilium's datapath, with **Hubble** for deep flow visibility, ServiceAccount-based policies, and L7 HTTP/DNS awareness. **Best for**: Kubernetes teams wanting identity-based microsegmentation with deep observability.
 
-## Open-Source GitHub Projects
+- **[Open Policy Agent (OPA)](https://github.com/open-policy-agent/opa)** [![GitHub stars](https://img.shields.io/github/stars/open-policy-agent/opa?style=social&color=white)](https://github.com/open-policy-agent/opa/stargazers)  
+  **General-purpose policy-as-code engine**—demonstrated in research as an effective decision engine for Zero Trust microsegmentation in cloud environments alongside Tailscale and cloud NSGs. **Best for**: teams wanting unified, declarative policy-as-code for access decisions.
 
-- **[Tigera Calico](https://github.com/projectcalico/calico)**  
-  **The most widely deployed open-source Kubernetes network security platform**—identity-aware, Kubernetes-native microsegmentation enforced at scale . **Policy tiers**: platform teams establish **central guardrails** while delegating policy administration to individual tenants—separating platform guardrails from tenant intent, reducing policy sprawl . **Staged Network Policies**: preview traffic impacts and "dry run" security rules before enforcement—ensuring application uptime while locking down the cluster . **Dynamic service graphs**: visualize flow logs and instantly identify blocked traffic or policy misconfigurations . **Best for**: platform teams running multi-tenant Kubernetes across cloud, on-prem, and edge—accepting that it requires a CNI-compatible cluster and does not protect legacy/OT/IoT .
+- **[Tigera Calico](https://github.com/projectcalico/calico)** [![GitHub stars](https://img.shields.io/github/stars/projectcalico/calico?style=social&color=white)](https://github.com/projectcalico/calico/stargazers)  
+  **Widely deployed open-source Kubernetes network security platform**—identity-aware microsegmentation with policy tiers, staged network policies for dry-run validation, and dynamic service graphs. **Best for**: platform teams running multi-tenant Kubernetes across cloud, on-prem, and edge.
 
-- **[Isovalent Cilium](https://github.com/cilium/cilium)**  
-  **eBPF-based Kubernetes network security and observability**—**identity-based policy enforcement** through Cilium's datapath; **Hubble** adds the deep visibility needed to understand, validate, and trust policies in real clusters [citation:3]. **Identity-based model**: each set of labels maps to a numeric security identity, and policies are enforced based on those identities instead of individual IPs—reducing rule churn and improving scalability [citation:3]. **ServiceAccount-based policies**: policies can be written around which ServiceAccount a workload runs as—more approachable for applying zero-trust principles inside the cluster [citation:3]. **Layer 7 awareness**: allow specific HTTP methods and paths, or DNS names, not just ports [citation:13]. **Default deny**: start closed and open only the flows each service needs [citation:13]. **Best for**: Kubernetes teams wanting identity-based microsegmentation with deep observability—accepting that it requires a CNI-compatible cluster and is not a legacy/OT solution .
+- **[Project Antrea](https://github.com/antrea-io/antrea)** [![GitHub stars](https://img.shields.io/github/stars/antrea-io/antrea?style=social&color=white)](https://github.com/antrea-io/antrea/stargazers)  
+  **Kubernetes CNI powered by Open vSwitch (OVS)**—provides ClusterNetworkPolicy, tier-based policy enforcement, and egress/ingress microsegmentation across Linux and Windows nodes. **Best for**: Kubernetes clusters needing OVS-based network policy enforcement and multi-cluster visibility.
 
-- **[Open Policy Agent (OPA)](https://github.com/open-policy-agent/opa)**  
-  **General-purpose policy engine**—demonstrated in research as an effective component for Zero Trust microsegmentation in cloud environments, alongside Tailscale and Azure NSGs [citation:1]. **Research finding**: the integrated Tailscale + OPA framework achieved measurable improvement in contextual access precision and policy adaptability compared with baseline NSG controls [citation:1]. **Best for**: teams wanting policy-as-code for access decisions—accepting that it is a decision engine, not an identity store or network enforcement point .
-
-### Additional Strong Open-Source Options
-
-- **Tailscale** — WireGuard-based mesh networking with identity-provider authentication—demonstrated in research as an effective component for Zero Trust microsegmentation in cloud environments alongside OPA and Azure NSGs [citation:1]. **Best for**: teams wanting encrypted peer-to-peer communication with identity-aware access—accepting that it is an overlay network, not a microsegmentation policy engine .
-- **Istio** — Service mesh with authorization policies—research describes using Istio and Calico together for east-west traffic governance in hybrid cloud architectures [citation:11]. **Best for**: teams wanting service-mesh-based microsegmentation—accepting that it is application-layer and requires sidecar or ambient mesh .
+- **[SUSE NeuVector](https://github.com/neuvector/neuvector)** [![GitHub stars](https://img.shields.io/github/stars/neuvector/neuvector?style=social&color=white)](https://github.com/neuvector/neuvector/stargazers)  
+  **Full-lifecycle container security platform**—includes L7-aware container firewalling, automated behavioral learning, and east-west microsegmentation for Kubernetes workloads. **Best for**: teams wanting open-source container runtime security combined with L7 network microsegmentation.
 
 **Frameworks for building custom systems**: For **multi-tenant Kubernetes microsegmentation with policy tiers**, **Tigera Calico** provides central guardrails, tenant autonomy, and staged policies for pre-enforcement validation . For **identity-based Kubernetes policy enforcement with deep observability**, **Isovalent Cilium** provides eBPF datapath enforcement and **Hubble** for validating policies before they break applications [citation:3][citation:13]. For **policy-as-code authorization decisions**, **Open Policy Agent (OPA)** provides the decision engine—research demonstrates its effectiveness alongside Tailscale for contextual access precision [citation:1]. For **agentless legacy/OT/IoT segmentation**, **Zero Networks** deploys in **1 hour**, segments **90%+ in 90 days**, and enforces **network-layer MFA** on systems that cannot run agents [citation:7]. **No open-source project matches Zero Networks' agentless deployment with automated policy generation** or **Illumio's hybrid coverage across data centers, endpoints, containers, and OT**—those are commercial platform capabilities .
 
-## How to Contribute
+## 🤝 How to Contribute
 
 1. Fork the repo.
 2. Add/edit entries in `README.md` (follow existing format).
@@ -70,7 +78,7 @@ Contributions welcome! Open a PR to add/update entries. Keep descriptions factua
 
 Star the repo if you find it useful!
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 - This is a **community-curated** list — not exhaustive and not an endorsement.
 - **Agent-based vs. agentless vs. eBPF-native are distinct enforcement models**: **Illumio** and **Akamai Guardicore** offer **agent-based** enforcement—very granular, closest to the workload, but **cannot cover IoT/OT/legacy OS devices** because agents do not run on them [citation:5][citation:6]. **Zero Networks** and **ColorTokens** offer **agentless** enforcement—protects legacy, OT, and IoT, but **lacks direct endpoint visibility** for threat detection [citation:7][citation:10]. **Calico** and **Cilium** enforce policy through **eBPF in the kernel**—identity-aware and application-aware, but require a Kubernetes CNI-compatible cluster and do not protect legacy/OT [citation:3][citation:13]. Choose based on your asset mix, not just feature lists.
@@ -87,3 +95,13 @@ Star the repo if you find it useful!
 
 **Made for security architects, network engineers, and platform teams evaluating Workload Microsegmentation and east-west security infrastructure.**  
 Let's make microsegmentation choices more open, enforcement-aware, and honestly scoped.
+
+## 📈 Star History
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-Workload-Microsegmentation&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-Workload-Microsegmentation&type=date&legend=top-left)
+
+## 💖 Support
+
+Thank you for exploring **Awesome Workload Microsegmentation**! If you found this curated list helpful, please **star**, **fork**, and **share** this repository with your team and community.
+
+☕ **[Buy me a coffee / Sponsor on GitHub](https://github.com/sponsors/ishandutta2007)**
