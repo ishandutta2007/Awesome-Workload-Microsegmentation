@@ -46,25 +46,25 @@ The global workload microsegmentation market is estimated at **$3.5B–$4.2B in 
 
 ## 🔓 Open-Source GitHub Projects
 
-- **[Tailscale](https://github.com/tailscale/tailscale)** [![GitHub stars](https://img.shields.io/github/stars/tailscale/tailscale?style=social&color=white)](https://github.com/tailscale/tailscale/stargazers)  
+- **[Tailscale](https://github.com/tailscale/tailscale)** [![GitHub_Stars](https://img.shields.io/github/stars/tailscale/tailscale?style=social&color=white)](https://github.com/tailscale/tailscale/stargazers)  
   **WireGuard-based mesh networking with identity-provider authentication**—demonstrated in research alongside OPA and Azure NSGs for Zero Trust microsegmentation in cloud environments. **Best for**: teams wanting encrypted peer-to-peer communication with identity-aware ACLs.
 
-- **[Istio](https://github.com/istio/istio)** [![GitHub stars](https://img.shields.io/github/stars/istio/istio?style=social&color=white)](https://github.com/istio/istio/stargazers)  
+- **[Istio](https://github.com/istio/istio)** [![GitHub_Stars](https://img.shields.io/github/stars/istio/istio?style=social&color=white)](https://github.com/istio/istio/stargazers)  
   **Service mesh with L7 authorization policies and mTLS**—used alongside CNI plugins like Calico for east-west traffic governance in hybrid cloud and Kubernetes architectures. **Best for**: teams wanting application-layer microsegmentation via sidecar or ambient mesh.
 
-- **[Isovalent Cilium](https://github.com/cilium/cilium)** [![GitHub stars](https://img.shields.io/github/stars/cilium/cilium?style=social&color=white)](https://github.com/cilium/cilium/stargazers)  
+- **[Isovalent Cilium](https://github.com/cilium/cilium)** [![GitHub_Stars](https://img.shields.io/github/stars/cilium/cilium?style=social&color=white)](https://github.com/cilium/cilium/stargazers)  
   **eBPF-based Kubernetes network security and observability**—identity-based policy enforcement through Cilium's datapath, with **Hubble** for deep flow visibility, ServiceAccount-based policies, and L7 HTTP/DNS awareness. **Best for**: Kubernetes teams wanting identity-based microsegmentation with deep observability.
 
-- **[Open Policy Agent (OPA)](https://github.com/open-policy-agent/opa)** [![GitHub stars](https://img.shields.io/github/stars/open-policy-agent/opa?style=social&color=white)](https://github.com/open-policy-agent/opa/stargazers)  
+- **[Open Policy Agent (OPA)](https://github.com/open-policy-agent/opa)** [![GitHub_Stars](https://img.shields.io/github/stars/open-policy-agent/opa?style=social&color=white)](https://github.com/open-policy-agent/opa/stargazers)  
   **General-purpose policy-as-code engine**—demonstrated in research as an effective decision engine for Zero Trust microsegmentation in cloud environments alongside Tailscale and cloud NSGs. **Best for**: teams wanting unified, declarative policy-as-code for access decisions.
 
-- **[Tigera Calico](https://github.com/projectcalico/calico)** [![GitHub stars](https://img.shields.io/github/stars/projectcalico/calico?style=social&color=white)](https://github.com/projectcalico/calico/stargazers)  
+- **[Tigera Calico](https://github.com/projectcalico/calico)** [![GitHub_Stars](https://img.shields.io/github/stars/projectcalico/calico?style=social&color=white)](https://github.com/projectcalico/calico/stargazers)  
   **Widely deployed open-source Kubernetes network security platform**—identity-aware microsegmentation with policy tiers, staged network policies for dry-run validation, and dynamic service graphs. **Best for**: platform teams running multi-tenant Kubernetes across cloud, on-prem, and edge.
 
-- **[Project Antrea](https://github.com/antrea-io/antrea)** [![GitHub stars](https://img.shields.io/github/stars/antrea-io/antrea?style=social&color=white)](https://github.com/antrea-io/antrea/stargazers)  
+- **[Project Antrea](https://github.com/antrea-io/antrea)** [![GitHub_Stars](https://img.shields.io/github/stars/antrea-io/antrea?style=social&color=white)](https://github.com/antrea-io/antrea/stargazers)  
   **Kubernetes CNI powered by Open vSwitch (OVS)**—provides ClusterNetworkPolicy, tier-based policy enforcement, and egress/ingress microsegmentation across Linux and Windows nodes. **Best for**: Kubernetes clusters needing OVS-based network policy enforcement and multi-cluster visibility.
 
-- **[SUSE NeuVector](https://github.com/neuvector/neuvector)** [![GitHub stars](https://img.shields.io/github/stars/neuvector/neuvector?style=social&color=white)](https://github.com/neuvector/neuvector/stargazers)  
+- **[SUSE NeuVector](https://github.com/neuvector/neuvector)** [![GitHub_Stars](https://img.shields.io/github/stars/neuvector/neuvector?style=social&color=white)](https://github.com/neuvector/neuvector/stargazers)  
   **Full-lifecycle container security platform**—includes L7-aware container firewalling, automated behavioral learning, and east-west microsegmentation for Kubernetes workloads. **Best for**: teams wanting open-source container runtime security combined with L7 network microsegmentation.
 
 **Frameworks for building custom systems**: For **multi-tenant Kubernetes microsegmentation with policy tiers**, **Tigera Calico** provides central guardrails, tenant autonomy, and staged policies for pre-enforcement validation . For **identity-based Kubernetes policy enforcement with deep observability**, **Isovalent Cilium** provides eBPF datapath enforcement and **Hubble** for validating policies before they break applications [citation:3][citation:13]. For **policy-as-code authorization decisions**, **Open Policy Agent (OPA)** provides the decision engine—research demonstrates its effectiveness alongside Tailscale for contextual access precision [citation:1]. For **agentless legacy/OT/IoT segmentation**, **Zero Networks** deploys in **1 hour**, segments **90%+ in 90 days**, and enforces **network-layer MFA** on systems that cannot run agents [citation:7]. **No open-source project matches Zero Networks' agentless deployment with automated policy generation** or **Illumio's hybrid coverage across data centers, endpoints, containers, and OT**—those are commercial platform capabilities .
